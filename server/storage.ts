@@ -1570,7 +1570,7 @@ export const storage = {
       timeSlots: ['10:00 AM', '1:00 PM', '4:00 PM', '7:00 PM'],
       expenseCategories: ['Utilities', 'Maintenance', 'Staff Salaries', 'Equipment', 'Marketing', 'Rent', 'Supplies', 'Insurance', 'Other'],
       expenseCreators: ['Kumar', 'Rahul', 'Priya', 'Amit', 'Sneha'],
-      integrationSettings: { calendarSyncEnabled: true, calendarId: 'primary', syncWindowDays: 30 }
+      integrationSettings: {}
     };
     
     try {

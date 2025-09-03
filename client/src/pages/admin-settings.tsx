@@ -33,7 +33,6 @@ export default function AdminSettings() {
   const [timeSlots, setTimeSlots] = useState<string[]>([]);
   const [expenseCategories, setExpenseCategories] = useState<string[]>([]);
   const [expenseCreators, setExpenseCreators] = useState<string[]>([]);
-  const [integrationSettings, setIntegrationSettings] = useState<{ calendarSyncEnabled: boolean; calendarId?: string; syncWindowDays?: number }>({ calendarSyncEnabled: true, calendarId: 'primary', syncWindowDays: 30 });
   
   // Fetch configuration from API
   const { data: configData, isLoading: isConfigLoading, error: configError } = useQuery({
@@ -73,13 +72,12 @@ export default function AdminSettings() {
       setTimeSlots(configData.timeSlots || []);
       setExpenseCategories(configData.expenseCategories || []);
       setExpenseCreators(configData.expenseCreators || []);
-      setIntegrationSettings(configData.integrationSettings || { calendarSyncEnabled: true, calendarId: 'primary', syncWindowDays: 30 });
     }
   }, [configData]);
   
   // Mutation to update configuration
   const updateConfigMutation = useMutation({
-    mutationFn: async (data: { theatres: string[], timeSlots: string[], expenseCategories: string[], expenseCreators: string[], integrationSettings?: any }) => {
+    mutationFn: async (data: { theatres: string[], timeSlots: string[], expenseCategories: string[], expenseCreators: string[] }) => {
       const res = await apiRequest("POST", "/api/config", data);
       return await res.json();
     },
@@ -89,7 +87,6 @@ export default function AdminSettings() {
        setTimeSlots(data.timeSlots || []);
        setExpenseCategories(data.expenseCategories || []);
        setExpenseCreators(data.expenseCreators || []);
-       setIntegrationSettings(data.integrationSettings || { calendarSyncEnabled: true, calendarId: 'primary', syncWindowDays: 30 });
       
       toast({
         title: "Success",
@@ -520,52 +517,10 @@ export default function AdminSettings() {
                     <div className="lg:col-span-2 space-y-6">
                       <Card className="bg-gray-800 border-gray-600">
                         <CardHeader>
-                          <CardTitle className="text-white">Google Calendar Sync</CardTitle>
+                          <CardTitle className="text-white">Integrations</CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-5 text-white">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="font-medium">Enable scheduler</p>
-                              <p className="text-sm text-gray-400">When enabled, the sync task can run every 3 minutes via Windows Task Scheduler</p>
-                            </div>
-                            <Switch
-                              checked={!!integrationSettings?.calendarSyncEnabled}
-                              onCheckedChange={(checked) => setIntegrationSettings((prev) => ({ ...prev, calendarSyncEnabled: checked }))}
-                            />
-                          </div>
-
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                              <Label htmlFor="calendarId" className="text-gray-300">Calendar ID</Label>
-                              <Input
-                                id="calendarId"
-                                className="bg-gray-700 border-gray-600 text-white"
-                                value={integrationSettings?.calendarId || ""}
-                                onChange={(e) => setIntegrationSettings((prev) => ({ ...prev, calendarId: e.target.value }))}
-                                placeholder="primary or your_calendar_id@group.calendar.google.com"
-                              />
-                            </div>
-                            <div>
-                              <Label htmlFor="syncDays" className="text-gray-300">Sync window (days)</Label>
-                              <Input
-                                id="syncDays"
-                                type="number"
-                                min={1}
-                                className="bg-gray-700 border-gray-600 text-white"
-                                value={integrationSettings?.syncWindowDays ?? 30}
-                                onChange={(e) => setIntegrationSettings((prev) => ({ ...prev, syncWindowDays: Math.max(1, Number(e.target.value || 30)) }))}
-                              />
-                            </div>
-                          </div>
-
-                          <div className="flex justify-end">
-                            <Button
-                              onClick={() => updateConfigMutation.mutate({ theatres, timeSlots, expenseCategories, expenseCreators, integrationSettings })}
-                              className="bg-rosae-red hover:bg-rosae-dark-red"
-                            >
-                              Save Integrations
-                            </Button>
-                          </div>
+                        <CardContent className="text-white">
+                          <p className="text-gray-400">No integrations configured.</p>
                         </CardContent>
                       </Card>
                     </div>

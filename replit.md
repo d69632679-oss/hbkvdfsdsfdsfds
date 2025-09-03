@@ -62,7 +62,6 @@ Preferred communication style: Simple, everyday language.
 - **Session Storage**: express-session for authentication state
 
 ### Optional Integrations
-- **Google Calendar API**: Bi-directional sync for booking management
 - **Google Places API**: Review verification and business listing management
 - **Webhook Support**: Custom webhook endpoints for external integrations
 

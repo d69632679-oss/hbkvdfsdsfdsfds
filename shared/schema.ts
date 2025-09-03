@@ -233,7 +233,6 @@ export const calendarEvents = sqliteTable("calendar_events", {
          substr(hex(randomblob(2)),2) || '-' || hex(randomblob(6)))`
   ),
   bookingId: text("booking_id").references(() => bookings.id).notNull(),
-  googleCalendarEventId: text("google_calendar_event_id"),
   title: text("title").notNull(),
   description: text("description"),
   startTime: text("start_time").notNull(),

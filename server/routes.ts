@@ -847,11 +847,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Manual Google Calendar sync route (any authenticated user)
-  // Calendar sync endpoint disabled for production deployment
-  app.post("/api/calendar/sync", isAuthenticated, async (req: any, res) => {
-    return res.json({ ok: false, message: "Calendar sync disabled for production deployment" });
-  });
 
   // Configuration management routes
   app.get("/api/config", async (req, res) => {

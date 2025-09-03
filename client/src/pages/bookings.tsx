@@ -369,24 +369,6 @@ export default function Bookings() {
           </div>
           <div className="flex items-center gap-2">
             <Button 
-              onClick={async () => {
-                try {
-                  const res = await fetch('/api/calendar/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
-                  const data = await res.json();
-                  if (!res.ok || !data.ok) throw new Error(data.message || 'Sync failed');
-                  toast({ title: 'Sync complete', description: `Scanned ${data.scanned}, created ${data.created}` });
-                  refetch();
-                } catch (e: any) {
-                  toast({ title: 'Sync failed', description: e?.message || 'Unable to sync', variant: 'destructive' });
-                }
-              }}
-              className="bg-blue-600 hover:bg-blue-700 px-4 py-2"
-              data-testid="button-sync-calendar"
-            >
-              <Calendar className="mr-2 w-4 h-4" />
-              Sync from Calendar
-            </Button>
-            <Button 
               onClick={() => setIsBookingModalOpen(true)}
               className="bg-rosae-red hover:bg-rosae-dark-red px-6 py-2"
               data-testid="button-new-booking"
